@@ -49,9 +49,19 @@ except FileNotFoundError:
 # ==============================
 st.markdown(f"""
 <style>
-    /* Memaksa Penggunaan Font Times New Roman di Seluruh Aplikasi */
-    html, body, [data-testid="stAppViewContainer"], .stApp, p, span, label, li, h1, h2, h3, h4, h5, h6, input, button {{
+    /* Memaksa Penggunaan Font Times New Roman KECUALI untuk Ikon bawaan Streamlit */
+    html, body, [data-testid="stAppViewContainer"], .stApp, p, label, li, h1, h2, h3, h4, h5, h6, input {{
         font-family: 'Times New Roman', Times, serif !important;
+    }}
+    
+    /* Khusus untuk span dan button, pastikan font kustom TIDAK merusak class ikon (:not) */
+    button, span:not([class*="Icon"]) {{
+        font-family: 'Times New Roman', Times, serif !important;
+    }}
+
+    /* Memastikan font ikon bawaan Streamlit tetap menggunakan font aslinya */
+    [data-testid="stIconMaterial"] {{
+        font-family: 'Material Symbols Outlined' !important;
     }}
     
     /* Background Utama Menggunakan Gambar Pohon Jeruk Anda */
@@ -316,7 +326,7 @@ with st.sidebar:
             <img src='{img_src}' style='width: 95px; height: auto; margin-bottom: 12px; filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.08));'>
             <div style='color: #1E4620; font-weight: 700; font-size: 16px; margin-bottom: 6px; font-family: "Times New Roman", Times, serif;'>Jeruk Gerga Berkualitas</div>
             <div style='color: #555555; font-size: 13px; line-height: 1.4; font-family: "Times New Roman", Times, serif;'>
-                Deteksi kualitas jeruk secara cepat, akurat, dan mudah.
+                Deteksi kualitas jeruk secara cepat, akurat, and mudah.
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -327,6 +337,7 @@ with st.sidebar:
         © 2026 Sistem Pakar Jeruk Gerga<br><span style='color:#888888;'>v2.0</span>
     </div>
     """, unsafe_allow_html=True)
+
 # ==============================
 # DATABASE HAMA & PENYAKIT
 # ==============================
@@ -432,7 +443,7 @@ if st.session_state.page == "home":
 # ==============================
 elif st.session_state.page == "input":
     st.markdown("<div class='main-title'>Unggah Citra Sampel</div>", unsafe_allow_html=True)
-    st.markdown("<p style='text-align:center; font-size:20px; color:#555555; margin-top:-15px; margin-bottom:30px;'>Pilih metode untuk mengambil atau mengunggah citra jeruk gerga secara real-time</p>", unsafe_allow_html=True)
+    st.markdown("<p style='text-align:center; font-size:20px; color:#555555; margin-top:-15px; margin-bottom:30px;'>Pilih metode untuk mengambil atau mengunggah citra jeruk jeruk gerga secara real-time</p>", unsafe_allow_html=True)
     
     # -------------------------------------------------------------
     # SEKSI 1: PILIH METODE UNGHAH (Dua Grid Card Utama)
@@ -497,7 +508,6 @@ elif st.session_state.page == "input":
             for f in files:
                 imgs.append(Image.open(f).convert("RGB"))
 
-        # Mengatur agar status gambar yang masuk tetap tersimpan di session state sebelum di-submit
         if len(imgs) == 0 and files:
              pass
         elif len(imgs) > 0:
@@ -506,7 +516,7 @@ elif st.session_state.page == "input":
     st.markdown("<br><br>", unsafe_allow_html=True)
     
     # -------------------------------------------------------------
-    # SEKSI TOBOL EKSEKUSI UTAMA
+    # SEKSI TOMBOL EKSEKUSI UTAMA
     # -------------------------------------------------------------
     c_action1, c_action2, _ = st.columns([1.2, 1.2, 2])
     with c_action1:
@@ -623,7 +633,7 @@ elif st.session_state.page == "result":
                         st.metric(label="Tingkat Keyakinan (Confidence)", value=f"{r['score']} %")
                         st.markdown("""
                         <div class='info-box'>
-                            Nilai confidence adalah nilai untuk mengukur tingkat keyakinan model terhdap gambar yang diunggah semakin besar confidencenya maka model semakin yakin bahwa jeruk itu masuk ke kelas tersebut.
+                            Nilai confidence adalah nilai untuk mengukur tingkat keyakinan model terhadap gambar yang diunggah semakin besar confidencenya maka model semakin yakin bahwa jeruk itu masuk ke kelas tersebut.
                         </div>
                         """, unsafe_allow_html=True)
                         
@@ -693,8 +703,8 @@ elif st.session_state.page == "about":
         <h4>Teknologi yang Digunakan</h4>
         <p>Aplikasi ini dibangun menggunakan beberapa teknologi software berikut:</p>
         <ul>
-            <li><b>Bahasa Pemrograman & Tampilan: Menggunakan bahasa <i>Python</i> dan framework <i>Streamlit</i> untuk membuat halaman dashboard web yang mudah digunakan.</li>
-            <li><b>Model Kecerdasan Buatan (AI): Menggunakan library <i>PyTorch</i> dengan model Vision Transformer (Swin Transformer) yang bertugas mengenali bentuk dan tekstur kulit jeruk dari foto.</li>
+            <li><b>Bahasa Pemrograman & Tampilan:</b> Menggunakan bahasa <i>Python</i> dan framework <i>Streamlit</i> untuk membuat halaman dashboard web yang mudah digunakan.</li>
+            <li><b>Model Kecerdasan Buatan (AI):</b> Menggunakan library <i>PyTorch</i> dengan model Vision Transformer (Swin Transformer) yang bertugas mengenali bentuk dan tekstur kulit jeruk dari foto.</li>
             <li><b>Pengolah Gambar:</b> Menggunakan library <i>OpenCV</i> dan <i>Pillow</i> untuk mengatur ukuran foto, merapikan cahaya, dan menyiapkan gambar sebelum dibaca oleh model AI.</li>
         </ul>
     </div>
